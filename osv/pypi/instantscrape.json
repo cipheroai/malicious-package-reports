@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.7.4",
+  "published": "2026-11-27T17:33:15Z",
+  "modified": "2026-12-27T23:26:58Z",
+  "details": "instantscrape 0.1.5, 0.1.7 (PyPI). Version 0.1.5 was published on 2026-11-21T03:13:07Z; no earlier version was read. Carries: a Windows executable named as an image, a font or a document [instantscrape/pip.webp] (+1 more). Version 0.1.7 is the same dropper as 0.1.5 with one file name changed. MAL-2026-20322 names 0.1.0, 0.1.5 and 0.1.8 and does not name 0.1.7. PyPI has removed the package. Archive SHA-256: 0.1.5: 5e1824a6c1ada06978b429999fde0e308afab419a2493d94a1569c29ae81866d; 0.1.7: b721eb9a8cf3f8adbd7766d47f9caea19f223f8149b88a5a2affb7f302ebd32b.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "instantscrape"
+      },
+      "versions": [
+        "0.1.5",
+        "0.1.7"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://pypi.org/project/instantscrape/"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Ciphero",
+      "type": "FINDER",
+      "contact": [
+        "https://ciphero.ai"
+      ]
+    }
+  ]
+}

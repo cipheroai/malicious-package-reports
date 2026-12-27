@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.7.4",
+  "published": "2026-11-28T16:30:48Z",
+  "modified": "2026-12-27T23:26:58Z",
+  "details": "rtansformers 0.0.1 (PyPI). Version 0.0.1 was published on 2026-11-28T10:39:55Z; no earlier version was read. A one-letter lookalike of transformers, removed by PyPI the day it was uploaded. Its setup.py runs when the source archive is installed: it prints a marker and runs nvidia-smi to list the machine's GPUs. The wheel holds only a stub module. Neither opens a network connection or reads a file. The package describes itself as a name-claim test for a supply-chain security exercise; who ran it is not known. Archive SHA-256: 0.0.1: 1bb09e0e3ec9379920f644cd69f84eb16c3b51c11ba4e15c2b5af60e27e79453.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "rtansformers"
+      },
+      "versions": [
+        "0.0.1"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://pypi.org/project/rtansformers/"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Ciphero",
+      "type": "FINDER",
+      "contact": [
+        "https://ciphero.ai"
+      ]
+    }
+  ]
+}
