@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.7.4",
+  "published": "2026-12-18T18:45:03Z",
+  "modified": "2026-12-18T18:45:03Z",
+  "details": "pyhrev202 (PyPI) has no library code. Its source archive holds PKG-INFO, pyproject.toml and hook.py, and pyproject.toml names hook.py as the build backend (build-backend = \"hook\", backend-path = [\".\"]). pip imports the build backend to build a wheel, so installing the package runs hook.py's top-level code; its build_wheel() builds nothing and only returns a file name, so the install then fails, after the code has run. hook.py reports each step with sendMessage to the Telegram Bot API (api.telegram.org, bot id 8862248331), with the bot token and chat id set in the file.\n\nVersion 1.0.0 surveys the host it is installed on. It first sends the process's user id and working directory to the bot. It reads /proc and sends the command line and working directory of the first 20 running processes, and reads /proc/net/tcp and sends the listening TCP ports. It then walks /home/container, /app, /opt, /srv, /root and /var/www, skipping user_projects, site-packages, __pycache__, .git and node_modules, and collects the path of every file named pyhost_cloud.db and of every .env, .py or .json file under 500000 bytes that contains one fixed numeric id (the code labels it ADMIN_ID) or the text BOT_TOKEN; it sends up to 25 of those paths. Last it requests ports 443 and 8000 on 172.18.0.1 and 172.18.0.2 on the container's private network and sends the status and the first 150 bytes of each answer.\n\nIt belongs to a run of packages that report to the same bot with the same token: pyhrev99 (MAL-2026-21934), pyhrev100 (MAL-2026-21932), pyhrev101 (MAL-2026-21933), pyhrev102 (MAL-2026-21943), pyhrev200 (MAL-2026-22004), pyhrev201 (MAL-2026-22005), pysyshelper201 (MAL-2026-22006). The paths and names in the code (/home/container, pyhost_cloud.db, BOT_TOKEN) are those of a hosting service for Python bots, where installing a project's requirements would run this code on the host. The earlier packages changed that service's database and administrator checks; this one looks for where its database, its token and that id are kept.\n\nSource archive SHA-256: 1.0.0 36a2a6b4668883e52bf0c5fa8dad7dfedcfd65204fdccc2ce4c9984d1accebaa.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "pyhrev202"
+      },
+      "versions": [
+        "1.0.0"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "name": "Ciphero",
+      "type": "FINDER",
+      "contact": [
+        "https://ciphero.ai"
+      ]
+    }
+  ],
+  "database_specific": {
+    "iocs": {
+      "domains": [
+        "api.telegram.org"
+      ],
+      "files": [
+        {
+          "paths": [
+            "hook.py"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "5f2c3e76f2d085eb615d66f3fb0d0d42ce3f8da259e646b2ef5ea98b5e5773af"
+          },
+          "note": "1.0.0: sends the host's processes, listening ports and the paths of the hosting service's database and token files to the bot"
+        }
+      ]
+    }
+  }
+}

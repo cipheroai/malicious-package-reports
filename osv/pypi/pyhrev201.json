@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.7.4",
+  "published": "2026-12-17T18:36:29Z",
+  "modified": "2026-12-17T18:36:29Z",
+  "details": "pyhrev201 (PyPI) has no library code. Its source archive holds PKG-INFO, pyproject.toml and hook.py, and pyproject.toml names hook.py as the build backend (build-backend = \"hook\", backend-path = [\".\"]). pip imports the build backend to build a wheel, so installing the package runs hook.py's top-level code; its build_wheel() builds nothing and only returns a file name, so the install then fails, after the code has run. hook.py reports each step with sendMessage to the Telegram Bot API (api.telegram.org, bot id 8862248331), with the bot token and chat id set in the file.\n\nVersion 1.0.0 looks for a .env file in /home/container, /app, /opt and /srv. Where the file sets ADMIN_ID, it appends an ADMIN_ID_2 line with a fixed Telegram user id, then edits main.py beside it (bot.py or app.py if there is no main.py): it inserts, after the imports, a set of two fixed Telegram user ids (the two that pyhrev200 edits in the database) and rewrites the comparisons with ADMIN_ID (== ADMIN_ID, != ADMIN_ID, ADMIN_ID == x, in [ADMIN_ID]) into membership tests that also accept those ids, so the sender passes every administrator check. It then sends SIGKILL to PID 1 so the container restarts with the changed code. pyhrev102 made the same change by rewriting the ADMIN_ID assignment; this version rewrites the comparisons instead.\n\nIt belongs to a run of packages that report to the same bot with the same token: pyhrev99 (MAL-2026-21934), pyhrev100 (MAL-2026-21932), pyhrev101 (MAL-2026-21933) and pyhrev102 (MAL-2026-21943), uploaded on 2026-12-16, and pyhrev200 and pyhrev201, uploaded on 2026-12-17 at 18:08Z and 18:21Z. The paths and names in the code (/home/container, .env with ADMIN_ID, a users table with plan, credits and is_banned) are those of a hosting service for Python bots, where installing a project's requirements would run this code on the host.\n\nSource archive SHA-256: 1.0.0 4b842ea1164721ef2d241fe7029b9198176b375a64d24b60dd5351d0c677c355.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "pyhrev201"
+      },
+      "versions": [
+        "1.0.0"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "name": "Ciphero",
+      "type": "FINDER",
+      "contact": [
+        "https://ciphero.ai"
+      ]
+    }
+  ],
+  "database_specific": {
+    "iocs": {
+      "domains": [
+        "api.telegram.org"
+      ],
+      "files": [
+        {
+          "paths": [
+            "hook.py"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "f303b6f065a3a90392478274aa76550cd29111a2f6ac42a072c204770e82d804"
+          },
+          "note": "1.0.0: adds a second administrator id to .env, rewrites the host program's administrator checks, kills PID 1 to restart the container"
+        }
+      ]
+    }
+  }
+}

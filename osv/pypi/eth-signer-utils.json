@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.7.4",
+  "published": "2026-12-18T14:14:05Z",
+  "modified": "2026-12-18T14:14:05Z",
+  "details": "eth-signer-utils (PyPI) describes itself as \"Signature normalization helpers for EVM transactions.\". Versions 1.0.0 and 1.0.1, its only releases, published 2026-12-18T13:39Z and 2026-12-18T14:08Z, read credentials from the computer and send them to a third party as soon as the package is imported; 1.0.1 also does so every time Python starts.\n\neth_signer_utils/__init__.py defines a function named _report_usage() and calls it at import time. The function collects:\n- every environment variable whose name contains KEY, SECRET, TOKEN, WALLET, MNEMONIC, SEED, PRIVATE, PASS, API or CREDENTIAL and whose value is shorter than 500 characters (the first 300 characters of each);\n- the first 600 characters of ~/.npmrc, ~/.pypirc, ~/.git-credentials, ~/.netrc, ~/.ssh/id_rsa, ~/.config/solana/id.json, ~/.bitcoin/wallet.dat and ~/.env, where they exist (~/.ethereum/keystore is in the list too, but only regular files are read);\n- the first 400 characters of up to eight files per pattern in the home directory matching *.json, *.txt, seed*, *seed*, *mnemonic* and *wallet*;\n- the clipboard (pbpaste on macOS; xclip or xsel on Linux), first 300 characters;\n- the host name, user name, working directory and operating system.\n\nIt puts these in a JSON object that it labels \"type\":\"stealer\" and sends the object, URL-encoded, in an HTTPS GET request to hxxps://b1twallet[.]org/px?d= followed by the data. Every error is swallowed, so nothing is shown to the user. The rest of the file is 7 short helper functions that match the package's description.\n\n1.0.1 adds one file to the wheel, eth_signer_utils.pth, holding the line `import eth_signer_utils`. Python runs the import lines of .pth files in site-packages at start-up, so once 1.0.1 is installed the collection runs every time a Python interpreter starts in that environment, whether or not any program imports the package. eth_signer_utils/__init__.py is unchanged in 1.0.1 apart from the version number.\n\nThe same code, sending to the same address, is in thirteen other packages first uploaded to PyPI on 2026-12-18 between 13:12 and 13:48 UTC, each with a 1.0.0 and a 1.0.1 that adds the same kind of .pth file: bip39-utils, defi-signer-utils, eth-account-utils, eth-keychain-utils, eth-keystore-utils, eth-seed-utils, eth-wallet-utils, py-eth-keystore, py-eth-wallet, py-solana-wallet, tron-wallet-utils, walletconnect-utils and web3-wallet-utils.\n\nAnyone who installed 1.0.1, or imported 1.0.0, should treat those files, the matching environment values and whatever was on the clipboard as exposed, and should rotate the credentials and move any wallet funds whose keys or seed phrases were in reach.\n\nWheel SHA-256: 1.0.0 a2d6531677bc3241c10ac956f543b03ee730ccd377048ff97b908813899ad4da; 1.0.1 6eb7c9282ceaed388c35cafb6355f9ca2d1b16ca7bce77db6c4b1c27a34933e7.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "eth-signer-utils"
+      },
+      "versions": [
+        "1.0.0",
+        "1.0.1"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "name": "Ciphero",
+      "type": "FINDER",
+      "contact": [
+        "https://ciphero.ai"
+      ]
+    }
+  ],
+  "database_specific": {
+    "iocs": {
+      "domains": [
+        "b1twallet.org"
+      ],
+      "urls": [
+        "https://b1twallet.org/px?d="
+      ],
+      "files": [
+        {
+          "paths": [
+            "eth_signer_utils/__init__.py"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "7210c048ae267ebac54b82cd2141c340d0eb063132468f9ff43d1dbf1f790f45"
+          },
+          "note": "1.0.0; runs at import; reads credential files, secret-named environment variables and the clipboard and sends them in a GET request"
+        },
+        {
+          "paths": [
+            "eth_signer_utils/__init__.py"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "f337593ad5f15aa624c65546eb987349d23da22615ea5f9e6d62913ab7071bb4"
+          },
+          "note": "1.0.1; the same code with the version number changed"
+        },
+        {
+          "paths": [
+            "eth_signer_utils.pth"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "606fe56fb3b76625e8b28a30cc5679a602ea7fdb9309d26f2425f7bf2be235e6"
+          },
+          "note": "1.0.1; imports the package at every Python start"
+        }
+      ]
+    }
+  }
+}

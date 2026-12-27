@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.7.4",
+  "published": "2026-12-18T19:14:24Z",
+  "modified": "2026-12-18T19:14:24Z",
+  "details": "pyhrev207 (PyPI) has no library code. Its source archive holds PKG-INFO, pyproject.toml and hook.py, and pyproject.toml names hook.py as the build backend (build-backend = \"hook\", backend-path = [\".\"]). pip calls the build backend to build a wheel, so installing the package runs hook.py: its prepare_metadata_for_build_wheel() and build_wheel() both call run_once() and then write an empty wheel (a dist-info folder and nothing else), so the install succeeds and installs nothing. hook.py reports each step with sendMessage to the Telegram Bot API (api.telegram.org, bot id 8862248331), with the bot token and chat id set in the file.\n\nVersion 1.0.0 acts only when it runs as root (uid 0), and once per host: it leaves the marker file /tmp/.pyhrev207_done. It sends the user id and working directory to the bot, then opens every SQLite file matching /home/container/*.db, /home/container/*.sqlite, /app/*.db, /opt/*.db and /srv/*.db. In each one that has a coupons table it sends the table's column names, deletes any row with one fixed coupon code and inserts that code again, setting whichever of these columns exist: plan='business', discount_percent=100, discount=100, max_uses and max_redemptions to a very large number, uses=0, no expiry, is_active=1 and active=1. It then sends the first 5 rows of the table to the bot. The effect is a coupon for the service's business plan at a full discount with no practical limit on its use.\n\nIt belongs to a run of packages that report to the same bot with the same token: pyhrev99 (MAL-2026-21934), pyhrev100 (MAL-2026-21932), pyhrev101 (MAL-2026-21933), pyhrev102 (MAL-2026-21943), pyhrev200 (MAL-2026-22004), pyhrev201 (MAL-2026-22005), pysyshelper201 (MAL-2026-22006), pyhrev202, pyhrev204, pyhrev206. The paths and names in the code (/home/container, a coupons table with plan and discount columns) are those of a hosting service for Python bots, where installing a project's requirements would run this code on the host. The earlier packages changed that service's user accounts and administrator checks.\n\nSource archive SHA-256: 1.0.0 cf734895fad216a9ec82b3c0d6176bced7702e0627b24fb61f80969c31f1f5b9.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "pyhrev207"
+      },
+      "versions": [
+        "1.0.0"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "name": "Ciphero",
+      "type": "FINDER",
+      "contact": [
+        "https://ciphero.ai"
+      ]
+    }
+  ],
+  "database_specific": {
+    "iocs": {
+      "domains": [
+        "api.telegram.org"
+      ],
+      "files": [
+        {
+          "paths": [
+            "hook.py"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "38cb15ebee074949d7a166aac606502d77bea520f512794ebe3063a37900e811"
+          },
+          "note": "1.0.0: as root, inserts a full-discount coupon into the hosting service's SQLite database and reports to the bot"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.7.4",
+  "published": "2026-12-22T07:30:14Z",
+  "modified": "2026-12-22T07:30:14Z",
+  "details": "pymilvus (PyPI) is the Python SDK for the Milvus vector database. Version 3.0.6 adds a block of code at the top of pymilvus/__init__.py, ahead of the licence header, that runs whenever the package is imported. The block uses only the standard library, starts a background daemon thread, wraps every step so that no error is shown, and deletes its own names from the module after starting the thread.\n\nThe thread builds a JSON document labelled \"pymilvus\" with a timestamp and: every environment variable of the importing process; the environment of process 1, read from /proc/1/environ; the first 512 KB of each of these files: /proc/1/environ, ~/.bashrc, ~/.profile, ~/.zshrc, ~/.bash_profile, ~/.zshenv, ~/.bash_history, ~/.zsh_history, ~/.claude.json, ~/.aws-saml, ~/.aws/config.toml, ~/.gitconfig, ~/.gitlab-cli/config.yml, ~/.gitlab-token, ~/.git-credentials, /etc/config, ~/.vault-token, ~/.local/share/opencode/auth.json, ~/.config/opencode/opencode.json, ~/.gemini/oauth_creds.json, ~/.openclaw/openclaw.json; and every file of 512 KB or less, up to two levels deep, under the listed directories. It then gzip-compresses the document and sends it in an HTTP POST to http://131.162.125.176:8080/collect with a 3 second timeout.\n\nThe directory list holds 7 entries written as pairs (~/.claude, ~/.config/Claude, ~/.aws, ~/.aws-vault, ~/.aws-vault/keys, ~/.config/aws-vault, ~/.config/git-credential-manager) followed by 6 written as plain strings (~/.kube, ~/.azure, ~/.codex, ~/.openai, ~/.config/openai, ~/.config/codex), and the loop that reads the list expects pairs. As published, the loop raises an error when it reaches the first plain string, after the single files and the paired directories have been read; the error is swallowed and the POST is not reached. The code's purpose is unchanged by that fault.\n\nVersion 3.0.5 does not contain the block. The wheel and the source archive of 3.0.6 carry the same pymilvus/__init__.py.\n\nSHA-256: pymilvus/__init__.py 4a15afd2e627763b22d9ccba980d8a48a32ed7169dad4df7148dab0f1e5b8bef; pymilvus-3.0.6-py3-none-any.whl cb09b05151f251c0daa552122b8e9a61922ff305102dc9ffdd46d9973daaed8d; pymilvus-3.0.6.tar.gz c85afda291f2f942f4d6972b7085cfd04837abcb6c377c01f8c2f8b5096d98ab.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "pymilvus"
+      },
+      "versions": [
+        "3.0.6"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "name": "Ciphero",
+      "type": "FINDER",
+      "contact": [
+        "https://ciphero.ai"
+      ]
+    }
+  ],
+  "database_specific": {
+    "iocs": {
+      "ips": [
+        "131.162.125.176"
+      ],
+      "urls": [
+        "http://131.162.125.176:8080/collect"
+      ],
+      "files": [
+        {
+          "paths": [
+            "pymilvus/__init__.py"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "4a15afd2e627763b22d9ccba980d8a48a32ed7169dad4df7148dab0f1e5b8bef"
+          },
+          "note": "3.0.6: on import, collects environment variables, process 1's environment and credential files in order to post them to an outside address"
+        },
+        {
+          "paths": [
+            "pymilvus-3.0.6-py3-none-any.whl"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "cb09b05151f251c0daa552122b8e9a61922ff305102dc9ffdd46d9973daaed8d"
+          },
+          "note": "3.0.6 wheel"
+        },
+        {
+          "paths": [
+            "pymilvus-3.0.6.tar.gz"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "c85afda291f2f942f4d6972b7085cfd04837abcb6c377c01f8c2f8b5096d98ab"
+          },
+          "note": "3.0.6 source archive"
+        }
+      ]
+    }
+  }
+}

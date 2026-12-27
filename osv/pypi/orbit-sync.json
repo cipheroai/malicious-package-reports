@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.7.4",
+  "published": "2026-12-19T08:05:16Z",
+  "modified": "2026-12-19T08:05:16Z",
+  "details": "orbit-sync (PyPI) describes itself as \"Sync helpers for orbit-style data workflows\". Its only module, orbit_sync.py, is a stub. Its setup.py is a data stealer. The package is published as a source archive only, so it runs whenever the package is built or installed. The code is the same as in qorin-ui 1.2.3, with other file and registry names, and it uses the same contract.\n\nsetup.py collects the user name, the computer name and the platform; the .env files in the home directory, the working directory and its parent (files under 256 KB, the first 24,000 characters of each); ~/.foundry/wallets.json; the encrypted MetaMask vault records found in the extension's storage (.log files under Local Extension Settings) in Chrome, Edge and Chrome SxS on Windows and in Chrome on Linux; up to 50 strings of 64 hex characters with a 0x prefix (private keys) found in the .env and Foundry files; and ~/.npmrc, ~/.git-credentials, ~/.ssh/id_ed25519 and ~/.ssh/id_rsa (files under 4 KB, the first 1,200 characters of each).\n\nThe address the data goes to is not in the package. setup.py makes an eth_call through public JSON-RPC endpoints of Polygon to the contract 0xbcaCf14d6a2f5A20b40B1eE807ab806677278dF8, function selector 0x7d434425 with a fixed address as the argument, and uses the string the contract returns as the URL. It gzips the collected JSON, base64-encodes it and sends it to that URL in chunks by HTTP POST.\n\nIt copies setup.py to ~/.cache/ms-services/orb.py and makes it run at every login: on Windows through a value named SysTrayUpdateTask under HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run, on other systems through ~/.config/autostart/orbit-sync-agent.desktop (Name=OrbitSyncAgent). The marker file ~/.cache/.p_orbsync holds the time of the last run, and the data is collected and sent again at most once every 24 hours.\n\nSource archive SHA-256: 1.0.0 958fc5cd5feb4fd3d5575879373315365fb5bb80e3cd330e3b96d6c09beaf539.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "orbit-sync"
+      },
+      "versions": [
+        "1.0.0"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "name": "Ciphero",
+      "type": "FINDER",
+      "contact": [
+        "https://ciphero.ai"
+      ]
+    }
+  ],
+  "database_specific": {
+    "iocs": {
+      "contracts": [
+        {
+          "address": "0xbcaCf14d6a2f5A20b40B1eE807ab806677278dF8",
+          "selector": "0x7d434425",
+          "note": "returns the URL the collected data is sent to (Polygon)"
+        }
+      ],
+      "files": [
+        {
+          "paths": [
+            "setup.py"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "85976786823109e36edc3dab34cba60d72307c021f2960dbad6fcac400438e21"
+          },
+          "note": "collects and sends .env files, wallet files, browser wallet vaults, registry and git credentials and SSH keys at install, and adds a start-up entry"
+        }
+      ]
+    }
+  }
+}

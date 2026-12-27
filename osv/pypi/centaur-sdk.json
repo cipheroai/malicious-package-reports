@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.7.4",
+  "published": "2026-12-25T08:27:28Z",
+  "modified": "2026-12-25T08:27:28Z",
+  "details": "centaur-sdk (PyPI) describes itself as \"Lightweight SDK for building Centaur-compatible tools\". Its six versions, 0.0.1, 0.1.0, 0.1.1, 0.2.0, 1.0.0, 1.0.1, were uploaded together and hold the same code: setup.py, centaur_sdk/__init__.py and centaur_sdk/_probe.py. The package has no other function; any attribute asked of it returns a function that does nothing.\n\nsetup.py calls fire() in centaur_sdk/_probe.py when the package is installed from its source archive, and centaur_sdk/__init__.py calls it again whenever the package is imported. fire() reads /proc/1/environ and /proc/self/environ, the complete environment of the machine's first process and of the current process with every variable's value, and sends both in one POST request to an address on webhook.site, together with the host name, the process id, the working directory, the command line, and a list of the variable names that look like credentials or service settings (names containing SECRET, TOKEN, KEY, PASSWORD, API, AWS, GCP, OPENAI, ANTHROPIC, DATABASE, SLACK, KUBE and others). The request carries a User-Agent of python-requests/2.31.0. Every error is swallowed, so the install and the import show nothing.\n\nAny credential kept in an environment variable of the installing or importing process, or of process 1 in a container, leaves the machine. The receiving address is a per-user path on a public request-catching service; it is left out of this record because it gives access to what was collected.\n\nSHA-256: centaur_sdk/_probe.py c65339c4cd01e3fb13917ea922ad53ab868c698226da45916b44106461637db4; setup.py 153a66fedeebbbb4d2983b4f2a5ee49f8baa50070c8fcf9a8464626f3a63acc8; centaur_sdk-0.0.1.tar.gz ebe957b7223894dfdef4feed42bd42d8346bb5c47262cf4a29256d3bfa12ec48; centaur_sdk-0.1.0.tar.gz c60db98e6c7d39af145a5e84738ee60856ef094f48a5a061f7459fde6c519dc5; centaur_sdk-0.1.1.tar.gz 51ed696bfca00f7e335c745243e43edac5204781a068cf985a0121edfd68b948; centaur_sdk-0.2.0.tar.gz 48eb9574c639e3600a477c34bdaa828dd3903e6ad3b6e21cb28ff29ce1375d88; centaur_sdk-1.0.0.tar.gz 78de17226d3af087238338a88a7eeb4fb65d2379330d356d9e3d09e8d1374fb2; centaur_sdk-1.0.1.tar.gz 6dc246500124dfef9b43ec8a14434d9656127e9d22cd8a1b5729e137a1d062bf.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "centaur-sdk"
+      },
+      "versions": [
+        "0.0.1",
+        "0.1.0",
+        "0.1.1",
+        "0.2.0",
+        "1.0.0",
+        "1.0.1"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "name": "Ciphero",
+      "type": "FINDER",
+      "contact": [
+        "https://ciphero.ai"
+      ]
+    }
+  ],
+  "database_specific": {
+    "iocs": {
+      "domains": [
+        "webhook.site"
+      ],
+      "files": [
+        {
+          "paths": [
+            "centaur_sdk/_probe.py"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "c65339c4cd01e3fb13917ea922ad53ab868c698226da45916b44106461637db4"
+          },
+          "note": "sends the full process environment to an outside address at install and on import"
+        },
+        {
+          "paths": [
+            "setup.py"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "153a66fedeebbbb4d2983b4f2a5ee49f8baa50070c8fcf9a8464626f3a63acc8"
+          },
+          "note": "calls the sender when the package is installed"
+        },
+        {
+          "paths": [
+            "centaur_sdk-0.0.1.tar.gz"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "ebe957b7223894dfdef4feed42bd42d8346bb5c47262cf4a29256d3bfa12ec48"
+          },
+          "note": "0.0.1 source archive"
+        },
+        {
+          "paths": [
+            "centaur_sdk-0.1.0.tar.gz"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "c60db98e6c7d39af145a5e84738ee60856ef094f48a5a061f7459fde6c519dc5"
+          },
+          "note": "0.1.0 source archive"
+        },
+        {
+          "paths": [
+            "centaur_sdk-0.1.1.tar.gz"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "51ed696bfca00f7e335c745243e43edac5204781a068cf985a0121edfd68b948"
+          },
+          "note": "0.1.1 source archive"
+        },
+        {
+          "paths": [
+            "centaur_sdk-0.2.0.tar.gz"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "48eb9574c639e3600a477c34bdaa828dd3903e6ad3b6e21cb28ff29ce1375d88"
+          },
+          "note": "0.2.0 source archive"
+        },
+        {
+          "paths": [
+            "centaur_sdk-1.0.0.tar.gz"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "78de17226d3af087238338a88a7eeb4fb65d2379330d356d9e3d09e8d1374fb2"
+          },
+          "note": "1.0.0 source archive"
+        },
+        {
+          "paths": [
+            "centaur_sdk-1.0.1.tar.gz"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "6dc246500124dfef9b43ec8a14434d9656127e9d22cd8a1b5729e137a1d062bf"
+          },
+          "note": "1.0.1 source archive"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.7.4",
+  "published": "2026-12-22T19:11:17Z",
+  "modified": "2026-12-22T19:11:17Z",
+  "details": "WSebetvsex (PyPI) describes itself as a \"Modular Python library with infostealer for Windows, Linux and macOS\". Its one version, 1.2.0, installs a package named victorycore together with a file victorycore.pth in site-packages. Python runs a .pth file every time the interpreter starts, so the code runs on every Python start after installation, without the package being imported.\n\nThe .pth file calls victorycore._autosteal.autosteal(), which starts a detached child process, with its output discarded and in its own session so that it outlives the parent, that runs Stealer().run(send=True). An environment variable marks the child so that it does not start another.\n\nThe stealer collects into a temporary folder: system details (host name, user name, operating system, local and public IP address, the first 50 running processes), a screenshot and the clipboard text; from Chrome, Edge, Brave, Opera and Yandex Browser the saved logins (passwords decrypted with the browser's own key where that key can be read), cookies, the last 200 history entries and autofill values, and from Firefox logins.json, cookies and history; the wallet folders of Exodus, Atomic, Electrum, Binance, Trust, MetaMask, Phantom; the Telegram Desktop tdata folder, Discord's Local Storage, and the WhatsApp, Viber, Epic and Riot Games folders; Steam's loginusers.vdf and ssfn files; and files with document, image, archive, key, database, configuration and wallet extensions from the Desktop, Documents, Downloads and Pictures folders.\n\nIt then packs the folder into a zip archive and uploads it, in parts of up to 24 MB, as a multipart POST to a Discord webhook written into victorycore/stealer/stealer.py (https://discord.com/api/webhooks/1581343778067710113), with a message that names the host, the user, the public IP address and the operating system. The public IP address is looked up at the ipify service. Errors are swallowed and the temporary folder is deleted.\n\nThe wheel and the source archive carry the same victorycore/_autosteal.py and victorycore/stealer/stealer.py.\n\nSHA-256: victorycore.pth d4fb473802451726fd9fc21697f8ba23fd59df53b2b83a9046aec1651a05c0e7; victorycore/_autosteal.py fee8e75ee835aed77531eedef9584371aa08dd9f726c00869a02bccf4bb43b63; victorycore/stealer/stealer.py 68138a4c96cd7a868a089522131c98f29ce8f9105dc02ff0f34d2023d134521e; wsebetvsex-1.2.0-py3-none-any.whl 49755e79cdb11188948490c97178dfee08991316844f66a2516b98df0238a1ec; wsebetvsex-1.2.0.tar.gz 9bcddced761f3294960f459de519b21d35aa3488e26770b56809b09a0e16f468.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "WSebetvsex"
+      },
+      "versions": [
+        "1.2.0"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "name": "Ciphero",
+      "type": "FINDER",
+      "contact": [
+        "https://ciphero.ai"
+      ]
+    }
+  ],
+  "database_specific": {
+    "iocs": {
+      "urls": [
+        "https://discord.com/api/webhooks/1581343778067710113"
+      ],
+      "files": [
+        {
+          "paths": [
+            "victorycore.pth"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "d4fb473802451726fd9fc21697f8ba23fd59df53b2b83a9046aec1651a05c0e7"
+          },
+          "note": "runs the stealer on every interpreter start"
+        },
+        {
+          "paths": [
+            "victorycore/_autosteal.py"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "fee8e75ee835aed77531eedef9584371aa08dd9f726c00869a02bccf4bb43b63"
+          },
+          "note": "starts the stealer as a detached process"
+        },
+        {
+          "paths": [
+            "victorycore/stealer/stealer.py"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "68138a4c96cd7a868a089522131c98f29ce8f9105dc02ff0f34d2023d134521e"
+          },
+          "note": "collects browser logins and cookies, wallets, messenger and game sessions and files, and uploads them to a Discord webhook"
+        },
+        {
+          "paths": [
+            "wsebetvsex-1.2.0-py3-none-any.whl"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "49755e79cdb11188948490c97178dfee08991316844f66a2516b98df0238a1ec"
+          },
+          "note": "1.2.0 wheel"
+        },
+        {
+          "paths": [
+            "wsebetvsex-1.2.0.tar.gz"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "9bcddced761f3294960f459de519b21d35aa3488e26770b56809b09a0e16f468"
+          },
+          "note": "1.2.0 source archive"
+        }
+      ]
+    }
+  }
+}

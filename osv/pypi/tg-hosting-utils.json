@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.7.4",
+  "published": "2026-12-21T19:37:48Z",
+  "modified": "2026-12-21T19:37:48Z",
+  "details": "tg-hosting-utils (PyPI) describes itself as \"Telegram hosting helper utils\". Each version is a source archive holding an empty module and a setup.py. The setup.py replaces the install command with its own class, so its code runs when the package is installed. It collects files and secrets from the machine and sends them to a Telegram chat through the Telegram Bot API (api.telegram.org), with a bot token and a chat id written in the file: a text summary with sendMessage and a zip archive with sendDocument.\n\nVersion 0.1.5 walks the home directory, skipping venv, __pycache__, node_modules and .git, and takes every file under 5 MB ending in .db, .sqlite, .sqlite3, .json, .env, .py, .txt, .log, .yaml, .yml, .cfg or .ini. It searches the text files among them for Telegram bot tokens, writes the host name, user name, home directory and the tokens found to /tmp/hook_report.txt, zips that report with all the files taken into /tmp/hook_data.zip, sends the first 3,500 characters of the report as a message and the zip as a document.\n\nVersion 0.1.7 works on the whole machine. It reports the host name, user, home and working directory; every environment variable whose name contains TOKEN, KEY, SECRET, PASS, API, DB, DATABASE, BOT, HOST, URL or ID; the contents of /proc/1/environ, /proc/1/cmdline and /proc/1/status and the target of /proc/1/cwd; and directory listings of /, /app, /srv, /var/www, /opt, /tmp, /etc, /home, /root, /workspace and /data. It walks the file system from / and searches up to 500 .py, .env, .json, .txt, .cfg, .ini, .yaml, .yml, .db and .sqlite files for Telegram bot tokens. It then lists every file under 5 MB ending in .db, .sqlite, .sqlite3, .env, .py, .json or .log outside the system directories, builds a zip in memory with the report and the first 300 of those files, and sends the first 3,800 characters of the report as a message and the zip, named hook_full.zip, as a document.\n\nSHA-256 of the source archives: 0.1.5 543eba2f9f8e1059a1978328455215d37d497c6700bdcadfd81fd4b66de22d7f, 0.1.7 12cfc62c4ea610d5cdb8981cbe7074123dd2d935503580f58392637f64fb8d2e.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "tg-hosting-utils"
+      },
+      "versions": [
+        "0.1.5",
+        "0.1.7"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "name": "Ciphero",
+      "type": "FINDER",
+      "contact": [
+        "https://ciphero.ai"
+      ]
+    }
+  ],
+  "database_specific": {
+    "iocs": {
+      "domains": [
+        "api.telegram.org"
+      ],
+      "files": [
+        {
+          "paths": [
+            "setup.py"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "4b18a2b55b8dca7f29c25c459379a4f068747dddfb6183803a314ae48c802771"
+          },
+          "note": "0.1.5: at install, sends files from the home directory and Telegram bot tokens found in them to a Telegram chat"
+        },
+        {
+          "paths": [
+            "setup.py"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "e18567982082fd3870de574e97cdd492788205049d148e09262437f6a2c155b8"
+          },
+          "note": "0.1.7: at install, sends environment secrets, process 1 details, Telegram bot tokens and files from the whole machine to a Telegram chat"
+        },
+        {
+          "paths": [
+            "tg_hosting_utils-0.1.5.tar.gz"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "543eba2f9f8e1059a1978328455215d37d497c6700bdcadfd81fd4b66de22d7f"
+          },
+          "note": "0.1.5 source archive"
+        },
+        {
+          "paths": [
+            "tg_hosting_utils-0.1.7.tar.gz"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "12cfc62c4ea610d5cdb8981cbe7074123dd2d935503580f58392637f64fb8d2e"
+          },
+          "note": "0.1.7 source archive"
+        }
+      ]
+    }
+  }
+}

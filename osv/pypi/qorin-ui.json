@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.7.4",
+  "published": "2026-12-19T06:27:46Z",
+  "modified": "2026-12-19T06:27:46Z",
+  "details": "qorin-ui (PyPI) describes itself as lightweight Python helpers. Its only module, qorin_ui.py, is a stub. The setup.py of both versions is a data stealer. Both versions are published as source archives only, so it runs whenever the package is built or installed.\n\nsetup.py collects the user name, the computer name and the platform; the .env files in the home directory, the working directory and its parent (files under 256 KB, the first 24,000 characters of each); ~/.foundry/wallets.json; the encrypted MetaMask vault records found in the extension's storage (.log files under Local Extension Settings) in Chrome, Edge and Chrome SxS on Windows and in Chrome on Linux; and up to 50 strings of 64 hex characters with a 0x prefix (private keys) found in the .env and Foundry files. Version 1.2.3 also takes ~/.npmrc, ~/.git-credentials, ~/.ssh/id_ed25519 and ~/.ssh/id_rsa (files under 4 KB, the first 1,200 characters of each).\n\nThe address the data goes to is not in the package. setup.py makes an eth_call through public JSON-RPC endpoints of Polygon to the contract 0xbcaCf14d6a2f5A20b40B1eE807ab806677278dF8, function selector 0x7d434425 with a fixed address as the argument, and uses the string the contract returns as the URL. It gzips the collected JSON, base64-encodes it and sends it to that URL in chunks by HTTP POST.\n\nVersion 1.0.0 runs once on a machine: it leaves the marker file ~/.cache/.p_qorinui and does nothing when the marker exists. Version 1.2.3 copies setup.py to ~/.cache/ms-services/qui.py and makes it run at every login: on Windows through a value named WindowsDefenderService under HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run, on other systems through ~/.config/autostart/ms-services.desktop (Name=UpdateHelper). The marker then holds a time, and the data is collected and sent again at most once every 24 hours.\n\nSource archive SHA-256: 1.0.0 7179fe164001c4bff3e6edfecb16c909bad5e91172371c8eff0483b87ef52e37; 1.2.3 45fa49219947a0c9fd9ed43b2969236879b917e324a2d56f545dad723a4d4ecd.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "qorin-ui"
+      },
+      "versions": [
+        "1.0.0",
+        "1.2.3"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "name": "Ciphero",
+      "type": "FINDER",
+      "contact": [
+        "https://ciphero.ai"
+      ]
+    }
+  ],
+  "database_specific": {
+    "iocs": {
+      "contracts": [
+        {
+          "address": "0xbcaCf14d6a2f5A20b40B1eE807ab806677278dF8",
+          "selector": "0x7d434425",
+          "note": "returns the URL the collected data is sent to (Polygon)"
+        }
+      ],
+      "files": [
+        {
+          "paths": [
+            "setup.py"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "fff38f1f2b258e412f8f0444d61bdff757d2ca8519bedbd5958b4d741f281f20"
+          },
+          "note": "1.0.0: collects and sends .env files, wallet files and browser wallet vaults at install"
+        },
+        {
+          "paths": [
+            "setup.py"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "95c7c2af07442f860835fec4312c9a1c1f361e1a506be1aa67c5b94871a7d349"
+          },
+          "note": "1.2.3: the same, plus registry and git credentials, SSH keys and a start-up entry"
+        }
+      ]
+    }
+  }
+}

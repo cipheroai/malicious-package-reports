@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.7.4",
+  "published": "2026-12-21T15:05:27Z",
+  "modified": "2026-12-21T15:05:27Z",
+  "details": "buildforge-cli (PyPI) describes itself as \"Lightweight CI/CD pipeline helpers\". The wheel holds one module, _ci_8504964f.py, and a file buildforge_cli.pth with the line \"import _ci_8504964f\", so the module runs every time the Python interpreter starts in an environment where the package is installed, without anything importing it. The package's command, buildforge-cli, only prints a version and a usage line. The source archive holds the same code inside setup.py, so it also runs when the package is built or installed from source. The code is the same as in ci-warden, with another module name, and it uses the same two addresses.\n\nThe module first checks where it is running and does nothing in a CI system, a container, a virtual machine or an automated analysis environment. It looks at CI environment variables (CI, GITHUB_ACTIONS, GITLAB_CI, JENKINS_URL and others), /.dockerenv and /run/.containerenv, /proc/1/cgroup, the name of process 1, an uptime under 15 minutes, the hypervisor CPU flag, memory under about 1.5 GB, DMI product and vendor strings, macOS sysctl values, the host name, the MAC address prefix, whether it runs as root, and the home directory. Setting the environment variable XYG_FORCE turns these checks off, and XYG_DROP_URL replaces the address.\n\nOn any other machine, once per host (marker file .ci8504964f.<host name>.done in the temporary directory), it sends the host name, user name, platform, machine type, Python version, working directory and home directory, base64-encoded in the query parameter d of an HTTP GET with the User-Agent ci-runtime/1.0, to the first of two HTTPS addresses that answers. If the reply starts with \"CMD:\", version 0.1.0 runs the rest of the reply as a shell command with a 20 second limit and sends the first 3,500 bytes of the output back to the same address in the query parameter o.\n\nVersion 0.1.1 differs in three ways. It ignores the result of the environment checks when the path of the home directory contains \"piwheels\", so it acts there as on any other machine. It takes up to four commands from one reply, one per line, each with a 20 second limit. It sends back the first 6,000 bytes of the output of each.\n\nSHA-256 of 0.1.0: wheel 988731c8cfde82c9dc2d134ca820917d2810f890320faa770c4527796e2f65c8, source archive 4d1f9c69978acf3664a389c2a7fb122f5d83ff1312fc4293adc01f54c2cff447. SHA-256 of 0.1.1: wheel 812d874f769f8722ce9ed8382ab0f59aba79086ddea3ed5390c4a9c866920282, source archive 44993811790db14f772266307d6cdde3bf79da90a6e4d2314e5a1ba962a8d745.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "buildforge-cli"
+      },
+      "versions": [
+        "0.1.0",
+        "0.1.1"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "name": "Ciphero",
+      "type": "FINDER",
+      "contact": [
+        "https://ciphero.ai"
+      ]
+    }
+  ],
+  "database_specific": {
+    "iocs": {
+      "domains": [
+        "api.alvari.xyz",
+        "van-audience-experienced-laundry.trycloudflare.com"
+      ],
+      "urls": [
+        "https://van-audience-experienced-laundry.trycloudflare.com/p",
+        "https://api.alvari.xyz:8443/p"
+      ],
+      "files": [
+        {
+          "paths": [
+            "_ci_8504964f.py"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "f7e1b92bd6fb132a5181dac1ce180d220a553287b4dcb016afabc3c0e2f2ca7a"
+          },
+          "note": "0.1.0: reports the machine to a remote address and runs shell commands the address returns; skips CI systems, containers and virtual machines"
+        },
+        {
+          "paths": [
+            "_ci_8504964f.py"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "2d610ce0b3b1824ef382f133adea724c5f1d70c7fe3b6796718233e4c91fcdab"
+          },
+          "note": "0.1.1: reports the machine to a remote address and runs shell commands the address returns; skips CI systems, containers and virtual machines, except where the home directory path contains piwheels"
+        },
+        {
+          "paths": [
+            "buildforge_cli.pth"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "b76cd46aba6d875dc9d63c9863b90a6e4fde2f75f796f364f0a6a823507a6960"
+          },
+          "note": "both versions: imports the module at every interpreter start"
+        },
+        {
+          "paths": [
+            "setup.py"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "d270fc8d92761e2b03375543a3f1e542bc647848a5dfa69194d89918802230ad"
+          },
+          "note": "0.1.0: the same code, run when the source archive is built or installed"
+        },
+        {
+          "paths": [
+            "setup.py"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "67a2a223b27725b6662afc6e93565e4f5287f51abdc10cebf5ef6e0240e45a87"
+          },
+          "note": "0.1.1: the same code, run when the source archive is built or installed"
+        }
+      ]
+    }
+  }
+}
