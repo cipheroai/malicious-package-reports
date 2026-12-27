@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.7.4",
+  "published": "2026-11-28T21:44:36Z",
+  "modified": "2026-12-27T23:11:34Z",
+  "details": "acceelrate 0.0.1 (PyPI). Version 0.0.1 was published on 2026-11-28T19:59:25Z; no earlier version was read. A lookalike of accelerate with two letters swapped, no longer on PyPI hours after it was uploaded. Its setup.py runs when the source archive is installed: it prints a marker and runs nvidia-smi to list the machine's GPUs. The module it installs is a stub. Nothing in the archive opens a network connection. It has the build script of rtansformers and is one of six such lookalikes of machine-learning package names uploaded on 2026-11-28 (rtansformers, tarnsformers, acceelrate, gardio, otrch, epft). The package describes itself as a name-claim test for a supply-chain security exercise; who ran it is not known. Archive SHA-256: 0.0.1: 33d0e8c4213a1ed7857147eb9f411501d7ac544a48686318c246d4267b5fecb6.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "acceelrate"
+      },
+      "versions": [
+        "0.0.1"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://pypi.org/project/acceelrate/"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Ciphero",
+      "type": "FINDER",
+      "contact": [
+        "https://ciphero.ai"
+      ]
+    }
+  ],
+  "database_specific": {
+    "iocs": {
+      "files": [
+        {
+          "paths": [
+            "setup.py"
+          ],
+          "note": "0.0.1: typosquat payload: named almost like accelerate and acts (setup_py_executes)",
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "aa0d63037824539940f19f3e68100f4ff0aeb6947bf14c4b5856515fe07f7b81"
+          }
+        }
+      ]
+    }
+  }
+}

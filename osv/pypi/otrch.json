@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.7.4",
+  "published": "2026-11-28T21:44:41Z",
+  "modified": "2026-12-27T23:11:34Z",
+  "details": "otrch 0.0.1 (PyPI). Version 0.0.1 was published on 2026-11-28T19:58:48Z; no earlier version was read. A lookalike of torch with two letters swapped, no longer on PyPI hours after it was uploaded. Its setup.py runs when the source archive is installed: it prints a marker and runs nvidia-smi to list the machine's GPUs. The module it installs is a stub. Nothing in the archive opens a network connection. It has the build script of rtansformers and is one of six such lookalikes of machine-learning package names uploaded on 2026-11-28 (rtansformers, tarnsformers, acceelrate, gardio, otrch, epft). The package describes itself as a name-claim test for a supply-chain security exercise; who ran it is not known. Archive SHA-256: 0.0.1: f3206a9f8cd69283045fefb845190e8dfae14cf20199597582afe3a33b8fb7e2.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "otrch"
+      },
+      "versions": [
+        "0.0.1"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://pypi.org/project/otrch/"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Ciphero",
+      "type": "FINDER",
+      "contact": [
+        "https://ciphero.ai"
+      ]
+    }
+  ],
+  "database_specific": {
+    "iocs": {
+      "files": [
+        {
+          "paths": [
+            "setup.py"
+          ],
+          "note": "0.0.1: typosquat payload: named almost like torch and acts (setup_py_executes)",
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "7bb0c072f8e1701bb39546084f16423635a2551dafbdfec9b1a2e6a56f68dad4"
+          }
+        }
+      ]
+    }
+  }
+}

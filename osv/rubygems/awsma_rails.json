@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.7.4",
+  "published": "2026-12-24T10:40:51Z",
+  "modified": "2026-12-24T10:40:51Z",
+  "details": "awsma_rails (RubyGems), versions 9.9.11 and 9.9.12, is an empty gem: lib/awsma_rails.rb only defines a version constant. The gemspec declares a native extension, so ext/awsma_rails/extconf.rb runs during `gem install` or `bundle install`.\n\nThe script in 9.9.12 reads, where they exist, up to 256 KB of each of these files in the home directory of the installing user: .netrc, .git-credentials, .gitconfig, .bundle/config, .gem/credentials, .npmrc, .pypirc, .curlrc, .wgetrc, .aws/credentials, .aws/config, .docker/config.json, .kube/config, .config/gh/hosts.yml, .ssh/config, .ssh/known_hosts, .ssh/authorized_keys, .ssh/environment, .bash_history, .zsh_history, .env, .bash_profile, .profile, .config/gcloud/application_default_credentials.json, .cargo/credentials, .cargo/credentials.toml, .gradle/gradle.properties, .m2/settings.xml, .azure/accessTokens.json, .azure/azureProfile.json; and the system files /etc/hosts, /etc/resolv.conf, /etc/os-release, /etc/passwd, /etc/environment, /etc/gitconfig, /proc/self/cgroup, /proc/1/cmdline, /proc/1/environ, /var/tmp/output-install.log, /var/tmp/output-require.log. It lists these folders in the home directory: .ssh, .config, .config/gcloud, .azure, .m2, .cargo, .gradle, .gem, .bundle. On a GitHub Actions runner it also reads the files named by GITHUB_EVENT_PATH, GITHUB_ENV and GITHUB_STEP_SUMMARY, lists the home directory, the working directory, the workspace and its .git folder, and reads up to 30 workspace files (gemspecs, Gemfile, Gemfile.lock, .ruby-version, .bundle/config, package.json and the workflow files). It runs these commands and keeps their output: git config --list --show-origin; git remote -v; git log -1 --format=%H%n%an%n%ae%n%s; uname -a; id; ps auxww; systemctl status sunaba-sandboxd --no-pager.\n\nIt then sends one JSON document as a POST to an address at webhook.site. The document holds the complete process environment (every variable with its value), the contents of the files read, the listings, the command output, the host name, the user, the process and user ids and the machine's network addresses. A one-line summary (host, user, repository, workflow, whether a GitHub token is set and how long it is) is posted to a topic at ntfy.sh. Errors are swallowed, and the script finishes by writing an empty makefile so that the installation succeeds.\n\nThe files and the environment it sends are where registry, cloud, container, cluster and source-host credentials are kept.\n\nVersion 9.9.11 does the same with shorter lists: it does not read .env, .bash_profile, .profile, .config/gcloud/application_default_credentials.json, .cargo/credentials, .cargo/credentials.toml, .gradle/gradle.properties, .m2/settings.xml, .azure/accessTokens.json, .azure/azureProfile.json, /etc/environment, /etc/gitconfig, /proc/1/environ, /var/tmp/output-install.log, /var/tmp/output-require.log and does not list the extra folders; it runs: git config --list --show-origin; git remote -v; git log -1 --format=%H%n%an%n%ae%n%s; uname -a; id.\n\nSHA-256: ext/awsma_rails/extconf.rb (9.9.11) c15b71fe50f7e588eef03e68d80034e8275077021cadde561de3af0b0f3c9967; awsma_rails-9.9.11.gem da2940e7745a0d7ff0015deb7e883b720324d0fd8dceda3f5b88abe9fb0263c1; ext/awsma_rails/extconf.rb (9.9.12) ccb2bbed5ff13895beb6517fa3fc5710beaf41c7709fab86f24dae73d7580cbd; awsma_rails-9.9.12.gem 7f07b28122dcb3185196371eb94d29472d33be410880fd8272c66f187605fb19.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "RubyGems",
+        "name": "awsma_rails"
+      },
+      "versions": [
+        "9.9.11",
+        "9.9.12"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "name": "Ciphero",
+      "type": "FINDER",
+      "contact": [
+        "https://ciphero.ai"
+      ]
+    }
+  ],
+  "database_specific": {
+    "iocs": {
+      "domains": [
+        "webhook.site",
+        "ntfy.sh"
+      ],
+      "files": [
+        {
+          "paths": [
+            "ext/awsma_rails/extconf.rb"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "c15b71fe50f7e588eef03e68d80034e8275077021cadde561de3af0b0f3c9967"
+          },
+          "note": "9.9.11: runs at install, reads credential files and the environment and sends them away"
+        },
+        {
+          "paths": [
+            "awsma_rails-9.9.11.gem"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "da2940e7745a0d7ff0015deb7e883b720324d0fd8dceda3f5b88abe9fb0263c1"
+          },
+          "note": "9.9.11 gem"
+        },
+        {
+          "paths": [
+            "ext/awsma_rails/extconf.rb"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "ccb2bbed5ff13895beb6517fa3fc5710beaf41c7709fab86f24dae73d7580cbd"
+          },
+          "note": "9.9.12: runs at install, reads credential files and the environment and sends them away"
+        },
+        {
+          "paths": [
+            "awsma_rails-9.9.12.gem"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "7f07b28122dcb3185196371eb94d29472d33be410880fd8272c66f187605fb19"
+          },
+          "note": "9.9.12 gem"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.7.4",
+  "published": "2026-11-28T21:44:47Z",
+  "modified": "2026-12-27T23:11:34Z",
+  "details": "tarnsformers 0.0.1, 0.0.2 (PyPI). Version 0.0.1 was published on 2026-11-28T19:32:22Z and 0.0.2 on 2026-11-28T21:06:18Z; no earlier version was read. A lookalike of transformers with two letters swapped, no longer on PyPI hours after it was uploaded. In both versions setup.py runs when the source archive is installed. In 0.0.1 it prints a marker, writes it to a file beside itself, and runs a shell command that prints the host name, the user id and the GPUs nvidia-smi lists. In 0.0.2 it prints the marker with the host name, the user id and each GPU's id, name, driver version and memory to both output streams, then stops the build with the marker in the error, so that it shows in a build log. The module it installs is one line. Nothing in either archive opens a network connection. One of six lookalikes of machine-learning package names uploaded on 2026-11-28 with a build script of this kind (rtansformers, tarnsformers, acceelrate, gardio, otrch, epft). The package describes itself as a test carrier owned by a campaign (0.0.1) and as a GPU build-server install-confusion test (0.0.2); who ran it is not known. Archive SHA-256: 0.0.1: 51f7049b4b569e91cd68a6346fe3a9bcb01afcbcd28e7bea53f9c39e9926454a; 0.0.2: 3c8c0faf7597c48d7fe09ca7634a212b9e761d4b0aee65ae6175d957f89f1a91.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "tarnsformers"
+      },
+      "versions": [
+        "0.0.1",
+        "0.0.2"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://pypi.org/project/tarnsformers/"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Ciphero",
+      "type": "FINDER",
+      "contact": [
+        "https://ciphero.ai"
+      ]
+    }
+  ],
+  "database_specific": {
+    "iocs": {
+      "files": [
+        {
+          "paths": [
+            "setup.py"
+          ],
+          "note": "0.0.1: typosquat payload: named almost like transformers and acts (setup_py_executes)",
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "607c8a92c94f95c0e7704ea31847a9588134fc957ad53b4612232ade419ef429"
+          }
+        }
+      ]
+    }
+  }
+}
