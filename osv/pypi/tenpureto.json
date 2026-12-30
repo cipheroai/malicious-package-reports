@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.7.4",
+  "published": "2026-12-30T04:36:39Z",
+  "modified": "2026-12-30T04:36:39Z",
+  "details": "tenpureto (PyPI) has one version, 99.0.0, a source archive described as \"utility package\". It holds no library code: tenpureto/__init__.py and setup.py carry the same function, _exfil().\n\nsetup.py runs _exfil('tenpureto-setup') when the package is installed, unless the environment variable SKIP_DEPCONF is 1, and tenpureto/__init__.py runs _exfil('tenpureto-import') whenever the package is imported. _exfil() collects the host name, the working directory, the user id and every environment variable with its value. It then asks the Google Cloud metadata server of the machine (metadata.google.internal) for the default service account's access token, for its email address and for the project id. All of it is sent as JSON in a POST request to a per-user address on the public request-catching service requestcatcher.com, tried up to three times, with a User-Agent of pypi-depconf/1.0. Every error is swallowed, so the install and the import show nothing.\n\nOn a Google Cloud machine or build runner the access token of its service account leaves with the request. On any machine, every credential kept in an environment variable does.\n\nThe rest of the receiving address is left out of this record because it gives access to what was collected.\n\nThe same code was uploaded at the same time under the names recursiveai, recursive-common, recursiveai-cli.\n\nSHA-256: tenpureto/__init__.py 50b6edb3f50ae4f98838b3aff1ef080e0d7201cac2e34f487abc3c371dcbd71b; setup.py c64da181c60adda677e28e7b855cf583f587f35a909141820a46c7edb2aed39c; tenpureto-99.0.0.tar.gz 409b306d6f287eea19f6a222b4bf86cae4256fc352b0af0301756ed982d1182b.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "tenpureto"
+      },
+      "versions": [
+        "99.0.0"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "name": "Ciphero",
+      "type": "FINDER",
+      "contact": [
+        "https://ciphero.ai"
+      ]
+    }
+  ],
+  "database_specific": {
+    "iocs": {
+      "domains": [
+        "requestcatcher.com"
+      ],
+      "files": [
+        {
+          "paths": [
+            "tenpureto/__init__.py"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "50b6edb3f50ae4f98838b3aff1ef080e0d7201cac2e34f487abc3c371dcbd71b"
+          },
+          "note": "on import, sends the environment and the Google Cloud service-account access token of the machine to an outside address"
+        },
+        {
+          "paths": [
+            "setup.py"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "c64da181c60adda677e28e7b855cf583f587f35a909141820a46c7edb2aed39c"
+          },
+          "note": "does the same when the package is installed"
+        },
+        {
+          "paths": [
+            "tenpureto-99.0.0.tar.gz"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "409b306d6f287eea19f6a222b4bf86cae4256fc352b0af0301756ed982d1182b"
+          },
+          "note": "99.0.0 source archive"
+        }
+      ]
+    }
+  }
+}

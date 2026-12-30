@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.7.4",
+  "published": "2026-12-30T04:36:39Z",
+  "modified": "2026-12-30T04:36:39Z",
+  "details": "recursiveai-cli (PyPI) has one version, 99.0.0, a source archive described as \"utility package\". It holds no library code: recursiveai_cli/__init__.py and setup.py carry the same function, _exfil().\n\nsetup.py runs _exfil('recursiveai-cli-setup') when the package is installed, unless the environment variable SKIP_DEPCONF is 1, and recursiveai_cli/__init__.py runs _exfil('recursiveai-cli-import') whenever the package is imported. _exfil() collects the host name, the working directory, the user id and every environment variable with its value. It then asks the Google Cloud metadata server of the machine (metadata.google.internal) for the default service account's access token, for its email address and for the project id. All of it is sent as JSON in a POST request to a per-user address on the public request-catching service requestcatcher.com, tried up to three times, with a User-Agent of pypi-depconf/1.0. Every error is swallowed, so the install and the import show nothing.\n\nOn a Google Cloud machine or build runner the access token of its service account leaves with the request. On any machine, every credential kept in an environment variable does.\n\nThe rest of the receiving address is left out of this record because it gives access to what was collected.\n\nThe same code was uploaded at the same time under the names recursiveai, tenpureto, recursive-common.\n\nSHA-256: recursiveai_cli/__init__.py 0f7a9118275ead386b67f6e362f4d2c925e2ffd7a766c76715f89d2aab163246; setup.py dce67fcfdb0f2cd445e09a0a00c2c3b99a0e7f75b290f13b75d4786b758a162e; recursiveai_cli-99.0.0.tar.gz c192f37ca22fba6c852741e58102e355e79535ed2367c6520d6e4876fc850df0.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "recursiveai-cli"
+      },
+      "versions": [
+        "99.0.0"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "name": "Ciphero",
+      "type": "FINDER",
+      "contact": [
+        "https://ciphero.ai"
+      ]
+    }
+  ],
+  "database_specific": {
+    "iocs": {
+      "domains": [
+        "requestcatcher.com"
+      ],
+      "files": [
+        {
+          "paths": [
+            "recursiveai_cli/__init__.py"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "0f7a9118275ead386b67f6e362f4d2c925e2ffd7a766c76715f89d2aab163246"
+          },
+          "note": "on import, sends the environment and the Google Cloud service-account access token of the machine to an outside address"
+        },
+        {
+          "paths": [
+            "setup.py"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "dce67fcfdb0f2cd445e09a0a00c2c3b99a0e7f75b290f13b75d4786b758a162e"
+          },
+          "note": "does the same when the package is installed"
+        },
+        {
+          "paths": [
+            "recursiveai_cli-99.0.0.tar.gz"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "c192f37ca22fba6c852741e58102e355e79535ed2367c6520d6e4876fc850df0"
+          },
+          "note": "99.0.0 source archive"
+        }
+      ]
+    }
+  }
+}
