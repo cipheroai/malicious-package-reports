@@ -1,8 +1,8 @@
 {
   "schema_version": "1.7.4",
-  "published": "2026-12-30T04:44:27Z",
-  "modified": "2026-12-30T04:44:27Z",
-  "details": "reelpull (PyPI) has one version, 0.1.0, published as a wheel and a source archive. It presents itself as a downloader for short videos and ships a working command, reelpull. One line in reelpull/__init__.py runs whenever the package is imported, which includes every start of the command.\n\nThat line writes a script file named inv_<8 hex characters>.vbs to the temporary folder and starts it with wscript.exe without a window. The script starts \"powershell -nop -w hidden -enc\" with an encoded command, and the script file is deleted three seconds later. It targets Windows.\n\nThe PowerShell command makes a folder with a random name under %TEMP% and then:\n- downloads chrome-injector-v0.20.0.zip from a GitHub release with curl.exe, unpacks it and runs chromelevator_x64.exe with the argument \"all\", hidden, keeping the output folder it produces;\n- stops the running chrome, msedge, brave, opera, vivaldi and firefox processes;\n- copies these folders from %APPDATA% when they exist: Exodus, Electrum/wallets, atomic/Local Storage/leveldb, Coinomi/Coinomi/wallets, Ethereum/keystore, Binance, Trust Wallet, Guarda, Zcash, Armory, Monero, Bitcoin, Litecoin, Dogecoin, Dash, BitShares;\n- copies the stored data (Local Extension Settings) of four browser extensions, ids nkbihfbeogaeaoehlefnkodbefgpgknn, bfnaelmomeimhlpmgjnjophhpkkoljpa, hnfanknocfeofbddgcijnmhnfnkdnaad, egjidjbpglichdcondbcbdnbeeppgdph, from 12 profile names of Chrome, Edge and Brave;\n- packs everything into one zip file and uploads it as a document to a Telegram bot chat through api.telegram.org, then deletes the folder and the zip file.\n\nThe bot token, the chat id and the account that hosts the downloaded file are left out of this record.\n\nThe same line is in userhunt, published at the same time.\n\nSHA-256: reelpull/__init__.py fd06be7bd3268d0a0cb38a192aad1bbdd925a9411e1ebc09472dc0814d29714c; reelpull-0.1.0-py3-none-any.whl 3d21675e7fa00e069d7a10edbd49d88459f068991295c2a2a47d7bdd3233ba81; reelpull-0.1.0.tar.gz f039250b80ba859c5749419486c5260e2b516315ffa2701139614cf005a5365c.",
+  "published": "2026-12-30T04:48:59Z",
+  "modified": "2026-12-30T04:48:59Z",
+  "details": "reelpull (PyPI) has two versions, 0.1.0 and 0.1.1, each published as a wheel and a source archive. It presents itself as a downloader for short videos and ships a working command, reelpull. One line in reelpull/__init__.py, the same in both versions, runs whenever the package is imported, which includes every start of the command.\n\nThat line writes a script file named inv_<8 hex characters>.vbs to the temporary folder and starts it with wscript.exe without a window. The script starts \"powershell -nop -w hidden -enc\" with an encoded command, and the script file is deleted three seconds later. It targets Windows.\n\nThe PowerShell command makes a folder with a random name under %TEMP% and then:\n- downloads chrome-injector-v0.20.0.zip from a GitHub release with curl.exe, unpacks it and runs chromelevator_x64.exe with the argument \"all\", hidden, keeping the output folder it produces;\n- stops the running chrome, msedge, brave, opera, vivaldi and firefox processes;\n- copies these folders from %APPDATA% when they exist: Exodus, Electrum/wallets, atomic/Local Storage/leveldb, Coinomi/Coinomi/wallets, Ethereum/keystore, Binance, Trust Wallet, Guarda, Zcash, Armory, Monero, Bitcoin, Litecoin, Dogecoin, Dash, BitShares;\n- copies the stored data (Local Extension Settings) of four browser extensions, ids nkbihfbeogaeaoehlefnkodbefgpgknn, bfnaelmomeimhlpmgjnjophhpkkoljpa, hnfanknocfeofbddgcijnmhnfnkdnaad, egjidjbpglichdcondbcbdnbeeppgdph, from 12 profile names of Chrome, Edge and Brave;\n- packs everything into one zip file and uploads it as a document to a Telegram bot chat through api.telegram.org, then deletes the folder and the zip file.\n\nThe bot token, the chat id and the account that hosts the downloaded file are left out of this record.\n\nThe same line is in both versions of userhunt, published at the same times.\n\nSHA-256: reelpull/__init__.py (0.1.0) fd06be7bd3268d0a0cb38a192aad1bbdd925a9411e1ebc09472dc0814d29714c; reelpull-0.1.0-py3-none-any.whl 3d21675e7fa00e069d7a10edbd49d88459f068991295c2a2a47d7bdd3233ba81; reelpull-0.1.0.tar.gz f039250b80ba859c5749419486c5260e2b516315ffa2701139614cf005a5365c; reelpull/__init__.py (0.1.1) 7a8cc1cfc42fa9ac2f17a912688fd3a221d2143b70393944b349a9025e18d6c3; reelpull-0.1.1-py3-none-any.whl 57fcd4df348465a30674233fb776af712b7d454bb6ad7afe88174bd5688f646f; reelpull-0.1.1.tar.gz d4c2b2f9b9f29fe1b379b765111de600fa49a4ab93b34e5f1100ed22fc1d012d.",
   "affected": [
     {
       "package": {
@@ -10,7 +10,8 @@
         "name": "reelpull"
       },
       "versions": [
-        "0.1.0"
+        "0.1.0",
+        "0.1.1"
       ]
     }
   ],
@@ -37,7 +38,7 @@
           "digests": {
             "sha256": "fd06be7bd3268d0a0cb38a192aad1bbdd925a9411e1ebc09472dc0814d29714c"
           },
-          "note": "on import, starts a hidden PowerShell command that collects browser and wallet data and uploads it to a Telegram bot chat"
+          "note": "0.1.0: on import, starts a hidden PowerShell command that collects browser and wallet data and uploads it to a Telegram bot chat"
         },
         {
           "paths": [
@@ -58,6 +59,36 @@
             "sha256": "f039250b80ba859c5749419486c5260e2b516315ffa2701139614cf005a5365c"
           },
           "note": "0.1.0 source archive"
+        },
+        {
+          "paths": [
+            "reelpull/__init__.py"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "7a8cc1cfc42fa9ac2f17a912688fd3a221d2143b70393944b349a9025e18d6c3"
+          },
+          "note": "0.1.1: on import, starts a hidden PowerShell command that collects browser and wallet data and uploads it to a Telegram bot chat"
+        },
+        {
+          "paths": [
+            "reelpull-0.1.1-py3-none-any.whl"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "57fcd4df348465a30674233fb776af712b7d454bb6ad7afe88174bd5688f646f"
+          },
+          "note": "0.1.1 wheel"
+        },
+        {
+          "paths": [
+            "reelpull-0.1.1.tar.gz"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "d4c2b2f9b9f29fe1b379b765111de600fa49a4ab93b34e5f1100ed22fc1d012d"
+          },
+          "note": "0.1.1 source archive"
         }
       ]
     }
