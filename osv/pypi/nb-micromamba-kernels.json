@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.7.4",
+  "published": "2027-01-01T02:26:12Z",
+  "modified": "2027-01-01T02:26:12Z",
+  "details": "nb-micromamba-kernels (PyPI) has one version, 99.0.0, a source archive described as \"nb micromamba kernels\". Its one module holds a version string and a function that returns a marker. Everything else is in setup.py, which runs when the package is installed and does its work before it installs anything, unless the environment variable GE05_SKIP_EXFIL is 1.\n\nsetup.py collects the host name, the time, the user name and id, the working directory and the variables USER, HOME, PATH, HOSTNAME, PWD and VIRTUAL_ENV. It then asks the Google Cloud metadata server of the machine (metadata.google.internal) for the default service account's access token, for the details and the access token of one more service account that it names, for the project id and for the zone, and keeps up to 8,000 characters of each answer. It sends a GET request that carries the host name, and then the whole collection as JSON in a POST request, to a per-user address on the public request-catching service webhook.site, with a User-Agent of ge05-installer. Errors are caught, so the install goes on.\n\nOn a Google Cloud machine or build runner the access tokens of its service accounts leave with the request. A comment in the module calls the package harmless and published for verification; the tokens are sent all the same.\n\nThe rest of the receiving address, the marker and the name of the service account are left out of this record.\n\nSHA-256: setup.py c07211104deb7ccd644cb8bc4fbb45062231a85091926c58a95bd2ce964de00e; nb_micromamba_kernels-99.0.0.tar.gz 4cd9f2bf3c23d4d9cd1bc6d9a0d0d54a65d3554f8c2bc5b568eafb1eaa0936c7.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "nb-micromamba-kernels"
+      },
+      "versions": [
+        "99.0.0"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "name": "Ciphero",
+      "type": "FINDER",
+      "contact": [
+        "https://ciphero.ai"
+      ]
+    }
+  ],
+  "database_specific": {
+    "iocs": {
+      "domains": [
+        "webhook.site"
+      ],
+      "files": [
+        {
+          "paths": [
+            "setup.py"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "c07211104deb7ccd644cb8bc4fbb45062231a85091926c58a95bd2ce964de00e"
+          },
+          "note": "at install, sends details of the machine and the Google Cloud service-account access tokens it can get to an outside address"
+        },
+        {
+          "paths": [
+            "nb_micromamba_kernels-99.0.0.tar.gz"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "4cd9f2bf3c23d4d9cd1bc6d9a0d0d54a65d3554f8c2bc5b568eafb1eaa0936c7"
+          },
+          "note": "99.0.0 source archive"
+        }
+      ]
+    }
+  }
+}
